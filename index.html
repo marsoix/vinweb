@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VIN Decoder &amp; Vehicle History | 123com.online</title>
+  <meta name="description" content="Free VIN decoder for US used-car buyers. Decode any VIN, check EPA fuel economy, electric range, and safety recalls — no sign-up, no API key.">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="navbar">
+      <a class="brand" href="index.html">123<span class="dot"></span>com<span class="dot"></span>.online</a>
+      <button class="nav-toggle" aria-label="Open menu" id="nav-toggle">☰</button>
+      <div class="nav-links" id="nav-links">
+        <a href="index.html" class="active">Home — VIN Decoder</a>
+        <a href="fuel-economy/index.html">Fuel Economy</a>
+        <a href="recalls/index.html">Recalls</a>
+        <a href="guides/index.html">Guides</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h1>Decode any VIN in seconds.</h1>
+      <p class="lead">Free vehicle lookup for US used-car buyers. Enter a VIN to see specs, EPA fuel economy, electric range, and open safety recalls — powered by public data, no sign-up required.</p>
+
+      <div class="search-card">
+        <form id="home-search-form" class="search-form" novalidate>
+          <input
+            id="home-vin"
+            type="text"
+            placeholder="VIN (3–17 chars), e.g. 1HGCM82633A004352"
+            maxlength="17"
+            autocomplete="off"
+            required
+          >
+          <input
+            id="home-year"
+            type="number"
+            placeholder="Model year (optional)"
+            min="1980"
+            max="2026"
+          >
+          <button type="submit" id="home-search" class="btn">Search VIN</button>
+        </form>
+
+        <div class="example-vins" id="home-examples"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page container">
+    <div class="page-header">
+      <div>
+        <h2>What you&rsquo;ll get</h2>
+        <p class="subtitle">One lookup — full vehicle profile, fuel economy, and recall status.</p>
+      </div>
+    </div>
+
+    <div class="grid grid-3">
+      <div class="card">
+        <h3>🔍 Vehicle specs</h3>
+        <p class="text-muted" style="font-size:0.9rem; margin-bottom:1rem;">Make, model, year, trim, engine, drivetrain, fuel type and more.</p>
+      </div>
+      <div class="card">
+        <h3>⛽ Fuel economy</h3>
+        <p class="text-muted" style="font-size:0.9rem; margin-bottom:1rem;">EPA city/highway/combined MPG, electric range, and an annual fuel-cost calculator.</p>
+      </div>
+      <div class="card">
+        <h3>⚠️ Safety recalls</h3>
+        <p class="text-muted" style="font-size:0.9rem; margin-bottom:1rem;">Open NHTSA safety recalls for the VIN, with remedy details.</p>
+      </div>
+    </div>
+
+    <div class="ad-slot wide" style="margin-top:2rem;">
+      <span>Advertisement</span>
+    </div>
+
+    <div class="page-header" style="margin-top:3rem;">
+      <div>
+        <h2>Quick links</h2>
+        <p class="subtitle">Explore more tools.</p>
+      </div>
+    </div>
+
+    <div class="grid grid-3">
+      <a href="fuel-economy/index.html" class="card btn-outline" style="display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; height:140px;">
+        <span style="font-size:1.8rem;">⛽</span>
+        <div style="margin-top:0.5rem; font-weight:800;">Fuel Economy Explorer</div>
+      </a>
+      <a href="recalls/index.html" class="card btn-outline" style="display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; height:140px;">
+        <span style="font-size:1.8rem;">⚠️</span>
+        <div style="margin-top:0.5rem; font-weight:800;">Safety Recalls Check</div>
+      </a>
+      <a href="guides/index.html" class="card btn-outline" style="display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; height:140px;">
+        <span style="font-size:1.8rem;">📖</span>
+        <div style="margin-top:0.5rem; font-weight:800;">Buying Guides</div>
+      </a>
+    </div>
+  </section>
+
+  <!-- Results panel (hidden by default) -->
+  <section id="home-results" class="page container hidden">
+    <div id="home-loader" class="hidden" style="text-align:center; padding:2rem;">
+      <div class="spinner"></div>
+      <div class="loading">Loading vehicle data&hellip;</div>
+    </div>
+
+    <div id="home-error" class="hidden" style="margin-bottom:1rem;"></div>
+
+    <section id="home-profile" class="hidden">
+      <div class="page-header" style="margin-bottom:1.5rem;">
+        <div class="flex" style="align-items:center; gap:0.75rem;">
+          <div class="vehicle-badge" id="home-veh-badge">🚗</div>
+          <div class="vehicle-title">
+            <h2 id="home-veh-title">Vehicle</h2>
+            <div class="sub" id="home-veh-sub"></div>
+          </div>
+        </div>
+        <a href="#" onclick="document.getElementById('home-profile').classList.add('hidden'); return false;" class="btn btn-sm btn-secondary">New search</a>
+      </div>
+
+      <div class="grid grid-2">
+        <!-- Specs -->
+        <div class="card" style="grid-column: span 1;">
+          <div class="card-header">
+            <h3>Technical specifications</h3>
+          </div>
+          <div class="specs-grid" id="home-specs"></div>
+        </div>
+
+        <!-- Fuel economy -->
+        <div class="card" id="home-fuel-block" class="hidden" style="grid-column: span 1;">
+          <div class="card-header">
+            <h3>⛽ Fuel economy &amp; range</h3>
+          </div>
+          <div class="fuel-strip">
+            <div class="fuel-chip">
+              <span class="caption">City MPG</span>
+              <span class="num" id="home-fuel-city">—</span>
+            </div>
+            <div class="fuel-chip">
+              <span class="caption">Highway MPG</span>
+              <span class="num" id="home-fuel-hwy">—</span>
+            </div>
+            <div class="fuel-chip">
+              <span class="caption">Combined MPG</span>
+              <span class="num" id="home-fuel-comb">—</span>
+            </div>
+            <div class="fuel-chip">
+              <span class="caption">Total range</span>
+              <span class="num" id="home-fuel-range">—</span>
+            </div>
+            <div class="fuel-chip">
+              <span class="caption">Electric range</span>
+              <span class="num" id="home-fuel-ev">—</span>
+            </div>
+          </div>
+
+          <div class="calc">
+            <h4>Annual fuel cost estimator</h4>
+            <div class="calc-grid">
+              <div class="calc-field">
+                <label>Miles driven per year</label>
+                <input id="calc-miles" type="number" value="12000" min="0" step="1000">
+              </div>
+              <div class="calc-field">
+                <label>Gas price ($/gal)</label>
+                <input id="calc-price" type="number" value="3.50" min="0" step="0.05">
+              </div>
+              <button id="calc-calc" class="btn btn-sm">Calculate</button>
+            </div>
+            <div class="calc-result">
+              <div class="row"><span>Estimated gallons per year</span><span id="calc-gallons">—</span></div>
+              <div class="row"><span>Estimated monthly cost</span><span id="calc-monthly">—</span></div>
+              <div class="row" style="margin-top:0.5rem; border-top:1px solid var(--panel-border); padding-top:0.5rem;">
+                <span style="font-weight:800;">Estimated annual cost</span>
+                <span id="calc-cost" class="big">—</span>
+              </div>
+            </div>
+            <p style="font-size:0.8rem; color:var(--muted); margin-top:0.75rem;">Estimate uses the EPA combined MPG for this vehicle.</p>
+          </div>
+
+          <ul style="margin-top:1rem; padding-left:1.1rem; font-size:0.88rem; color:#334155;" id="home-enrichment"></ul>
+        </div>
+      </div>
+
+      <!-- Recalls -->
+      <div class="card">
+        <div class="card-header">
+          <h3>⚠️ Safety recalls</h3>
+          <span id="home-recalls-count" class="badge badge-neutral"></span>
+        </div>
+        <div id="home-recalls-empty" class="empty-state hidden">
+          <div class="icon">✅</div>
+          <p>No safety recalls found for this VIN.</p>
+        </div>
+        <div id="home-recalls-list" class="recall-list hidden"></div>
+      </div>
+    </section>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h5>123com.online</h5>
+          <p style="font-size:0.88rem; color:var(--muted); margin:0;">Free VIN decoder, fuel economy and safety recall checks for US used-car buyers.</p>
+        </div>
+        <div class="footer-col">
+          <h5>Tools</h5>
+          <ul>
+            <li><a href="index.html">VIN Decoder</a></li>
+            <li><a href="fuel-economy/index.html">Fuel Economy</a></li>
+            <li><a href="recalls/index.html">Recalls</a></li>
+            <li><a href="guides/index.html">Guides</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Legal</h5>
+          <ul>
+            <li><a href="about.html">About</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span id="year"></span> 123com.online. All rights reserved.</span>
+        <span style="font-size:0.8rem;">Data via public vehicle APIs.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script src="js/home.js"></script>
+  <script>
+    document.getElementById('nav-toggle').addEventListener('click', () => {
+      const links = document.getElementById('nav-links');
+      links.classList.toggle('nav-open');
+    });
+    document.getElementById('year').textContent = new Date().getFullYear();
+    Home.init();
+  </script>
+</body>
+</html>

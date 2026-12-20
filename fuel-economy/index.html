@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fuel Economy Explorer | 123com.online</title>
+  <meta name="description" content="Compare EPA fuel economy by make and year. City, highway and combined MPG plus electric range for US vehicles.">
+  <link rel="stylesheet" href="../css/main.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="navbar">
+      <a class="brand" href="../index.html">123<span class="dot"></span>com<span class="dot"></span>.online</a>
+      <button class="nav-toggle" aria-label="Open menu" id="nav-toggle">☰</button>
+      <div class="nav-links" id="nav-links">
+        <a href="../index.html">Home — VIN Decoder</a>
+        <a href="index.html" class="active">Fuel Economy</a>
+        <a href="../recalls/index.html">Recalls</a>
+        <a href="../guides/index.html">Guides</a>
+        <a href="../about.html">About</a>
+        <a href="../privacy.html">Privacy</a>
+        <a href="../terms.html">Terms</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="page container">
+    <div class="page-header">
+      <div>
+        <h2>Fuel Economy Explorer</h2>
+        <p class="subtitle">Compare EPA city, highway and combined MPG by make and model year.</p>
+      </div>
+    </div>
+
+    <div id="fe-error" class="hidden" style="margin-bottom:1rem;"></div>
+
+    <div id="fe-loader" class="hidden" style="text-align:center; padding:2rem;">
+      <div class="spinner"></div>
+      <div class="loading">Loading records&hellip;</div>
+    </div>
+
+    <div class="card">
+      <div class="controls-bar">
+        <select id="fe-make">
+          <option value="">Select a make</option>
+        </select>
+        <select id="fe-year">
+          <option value="">Select a year</option>
+        </select>
+        <button id="fe-load" class="btn">Load records</button>
+        <input type="search" id="fe-search" class="search-input" placeholder="Search model&hellip;">
+      </div>
+
+      <div id="fe-table-wrap" class="table-wrap hidden">
+        <table id="fe-table">
+          <thead>
+            <tr>
+              <th class="sortable" data-sort="model">Model</th>
+              <th class="sortable" data-sort="year">Year</th>
+              <th class="sortable num" data-sort="city">City MPG</th>
+              <th class="sortable num" data-sort="highway">Highway MPG</th>
+              <th class="sortable num" data-sort="combined">Combined MPG</th>
+              <th class="sortable num" data-sort="range">Range (mi)</th>
+              <th class="sortable num" data-sort="evRange">Electric range (mi)</th>
+              <th>Fuel type</th>
+            </tr>
+          </thead>
+          <tbody id="fe-table-body"></tbody>
+        </table>
+      </div>
+
+      <div id="fe-empty" class="empty-state hidden">
+        <div class="icon">⛽</div>
+        <p>No fuel economy records found. Select a make and year, then load records.</p>
+      </div>
+    </div>
+
+    <div class="ad-slot" style="margin-top:2rem;">
+      <span>Advertisement</span>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h5>123com.online</h5>
+          <p style="font-size:0.88rem; color:var(--muted); margin:0;">Free VIN decoder, fuel economy and safety recall checks for US used-car buyers.</p>
+        </div>
+        <div class="footer-col">
+          <h5>Tools</h5>
+          <ul>
+            <li><a href="../index.html">VIN Decoder</a></li>
+            <li><a href="index.html">Fuel Economy</a></li>
+            <li><a href="../recalls/index.html">Recalls</a></li>
+            <li><a href="../guides/index.html">Guides</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Legal</h5>
+          <ul>
+            <li><a href="../about.html">About</a></li>
+            <li><a href="../privacy.html">Privacy Policy</a></li>
+            <li><a href="../terms.html">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span id="year"></span> 123com.online. All rights reserved.</span>
+        <span style="font-size:0.8rem;">Data via public vehicle APIs.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/app.js"></script>
+  <script src="../js/fuel-economy.js"></script>
+  <script>
+    document.getElementById('nav-toggle').addEventListener('click', () => {
+      const links = document.getElementById('nav-links');
+      links.classList.toggle('nav-open');
+    });
+    document.getElementById('year').textContent = new Date().getFullYear();
+    FuelEconomy.init();
+  </script>
+</body>
+</html>

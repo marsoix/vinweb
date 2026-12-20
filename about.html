@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About | 123com.online</title>
+  <meta name="description" content="About 123com.online — a free VIN decoder, fuel economy and safety recall lookup tool for US used-car buyers.">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="navbar">
+      <a class="brand" href="index.html">123<span class="dot"></span>com<span class="dot"></span>.online</a>
+      <button class="nav-toggle" aria-label="Open menu" id="nav-toggle">☰</button>
+      <div class="nav-links" id="nav-links">
+        <a href="index.html">Home — VIN Decoder</a>
+        <a href="fuel-economy/index.html">Fuel Economy</a>
+        <a href="recalls/index.html">Recalls</a>
+        <a href="guides/index.html">Guides</a>
+        <a href="about.html" class="active">About</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="page container">
+    <div class="page-header">
+      <div>
+        <h2>About 123com.online</h2>
+        <p class="subtitle">Free vehicle information for US used-car shoppers.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>What we do</h3>
+      <p>123com.online helps buyers of used cars in the United States decode a VIN, check EPA fuel economy and electric range, and look up open safety recalls — all in the browser, with no sign-up and no API key required.</p>
+    </div>
+
+    <div class="card">
+      <h3>Our sources</h3>
+      <p>Vehicle data, fuel economy figures, and recall information are fetched directly from public vehicle data APIs at runtime. We do not store your VIN or searches.</p>
+    </div>
+
+    <div class="card">
+      <h3>Who this is for</h3>
+      <p>Anyone shopping for a used car who wants to quickly verify a vehicle&rsquo;s specifications, estimate fuel costs, and check whether any safety recalls remain open before making a purchase.</p>
+    </div>
+
+    <div class="ad-slot" style="margin-top:2rem;">
+      <span>Advertisement</span>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h5>123com.online</h5>
+          <p style="font-size:0.88rem; color:var(--muted); margin:0;">Free VIN decoder, fuel economy and safety recall checks for US used-car buyers.</p>
+        </div>
+        <div class="footer-col">
+          <h5>Tools</h5>
+          <ul>
+            <li><a href="index.html">VIN Decoder</a></li>
+            <li><a href="fuel-economy/index.html">Fuel Economy</a></li>
+            <li><a href="recalls/index.html">Recalls</a></li>
+            <li><a href="guides/index.html">Guides</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Legal</h5>
+          <ul>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span id="year"></span> 123com.online. All rights reserved.</span>
+        <span style="font-size:0.8rem;">Data via public vehicle APIs.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('nav-toggle').addEventListener('click', () => {
+      const links = document.getElementById('nav-links');
+      links.classList.toggle('nav-open');
+    });
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

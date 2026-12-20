@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy | 123com.online</title>
+  <meta name="description" content="Privacy Policy for 123com.online — a free VIN decoder, fuel economy and safety recall lookup tool.">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="navbar">
+      <a class="brand" href="index.html">123<span class="dot"></span>com<span class="dot"></span>.online</a>
+      <button class="nav-toggle" aria-label="Open menu" id="nav-toggle">☰</button>
+      <div class="nav-links" id="nav-links">
+        <a href="index.html">Home — VIN Decoder</a>
+        <a href="fuel-economy/index.html">Fuel Economy</a>
+        <a href="recalls/index.html">Recalls</a>
+        <a href="guides/index.html">Guides</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html" class="active">Privacy</a>
+        <a href="terms.html">Terms</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="page container">
+    <div class="page-header">
+      <div>
+        <h2>Privacy Policy</h2>
+        <p class="subtitle">Last updated: December 2026</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Information we collect</h3>
+      <p>123com.online does not collect, store, or share any personal information. When you search for a VIN, the VIN is used only to call public vehicle-data APIs in your browser. No search history, VIN, or device identifier is saved on our servers.</p>
+    </div>
+
+    <div class="card">
+      <h3>Third-party services</h3>
+      <p>Vehicle, fuel economy, and recall data are retrieved from public APIs. Your browser sends requests directly to those services; we act only as a frontend. We do not operate those services and are not responsible for their privacy practices.</p>
+    </div>
+
+    <div class="card">
+      <h3>Cookies and advertising</h3>
+      <p>This site may display advertisements to support operation. Advertising partners may use cookies or similar technologies to serve and measure ads. You can control cookies through your browser settings.</p>
+    </div>
+
+    <div class="card">
+      <h3>Your choices</h3>
+      <p>You may disable cookies in your browser at any time. Because we do not collect personal information, there is no account data to access, correct, or delete.</p>
+    </div>
+
+    <div class="ad-slot" style="margin-top:2rem;">
+      <span>Advertisement</span>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h5>123com.online</h5>
+          <p style="font-size:0.88rem; color:var(--muted); margin:0;">Free VIN decoder, fuel economy and safety recall checks for US used-car buyers.</p>
+        </div>
+        <div class="footer-col">
+          <h5>Tools</h5>
+          <ul>
+            <li><a href="index.html">VIN Decoder</a></li>
+            <li><a href="fuel-economy/index.html">Fuel Economy</a></li>
+            <li><a href="recalls/index.html">Recalls</a></li>
+            <li><a href="guides/index.html">Guides</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Legal</h5>
+          <ul>
+            <li><a href="about.html">About</a></li>
+            <li><a href="terms.html">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span id="year"></span> 123com.online. All rights reserved.</span>
+        <span style="font-size:0.8rem;">Data via public vehicle APIs.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('nav-toggle').addEventListener('click', () => {
+      const links = document.getElementById('nav-links');
+      links.classList.toggle('nav-open');
+    });
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

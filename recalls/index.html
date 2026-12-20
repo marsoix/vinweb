@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Safety Recalls Check | 123com.online</title>
+  <meta name="description" content="Check open NHTSA safety recalls by VIN. Free recall lookup for US used-car buyers.">
+  <link rel="stylesheet" href="../css/main.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="navbar">
+      <a class="brand" href="../index.html">123<span class="dot"></span>com<span class="dot"></span>.online</a>
+      <button class="nav-toggle" aria-label="Open menu" id="nav-toggle">☰</button>
+      <div class="nav-links" id="nav-links">
+        <a href="../index.html">Home — VIN Decoder</a>
+        <a href="../fuel-economy/index.html">Fuel Economy</a>
+        <a href="index.html" class="active">Recalls</a>
+        <a href="../guides/index.html">Guides</a>
+        <a href="../about.html">About</a>
+        <a href="../privacy.html">Privacy</a>
+        <a href="../terms.html">Terms</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="page container">
+    <div class="page-header">
+      <div>
+        <h2>Safety Recalls Check</h2>
+        <p class="subtitle">Enter a VIN to see open safety recalls and remedy details.</p>
+      </div>
+    </div>
+
+    <div id="rc-error" class="hidden" style="margin-bottom:1rem;"></div>
+
+    <div id="rc-loader" class="hidden" style="text-align:center; padding:2rem;">
+      <div class="spinner"></div>
+      <div class="loading">Checking recalls&hellip;</div>
+    </div>
+
+    <div class="card" style="max-width:620px;">
+      <form id="rc-search-form" novalidate>
+        <input
+          id="rc-vin"
+          type="text"
+          placeholder="VIN (3–17 chars), e.g. 1HGCM82633A004352"
+          maxlength="17"
+          autocomplete="off"
+          required
+        >
+        <button type="submit" id="rc-search" class="btn">Check Recalls</button>
+      </form>
+    </div>
+
+    <section id="rc-results" class="hidden" style="margin-top:1.5rem;">
+      <div class="page-header">
+        <div class="flex" style="align-items:center; gap:0.75rem;">
+          <div class="vehicle-badge">🚗</div>
+          <div class="vehicle-title">
+            <h2 id="rc-veh-title">Recalls</h2>
+            <div class="sub" id="rc-veh-sub"></div>
+          </div>
+        </div>
+        <a href="#" onclick="document.getElementById('rc-results').classList.add('hidden'); return false;" class="btn btn-sm btn-secondary">New search</a>
+      </div>
+
+      <span id="rc-count" class="badge badge-neutral" style="margin-bottom:1rem; display:inline-block;"></span>
+
+      <div id="rc-empty" class="empty-state hidden">
+        <div class="icon">✅</div>
+        <p>No safety recalls found for this VIN.</p>
+      </div>
+
+      <div id="rc-list" class="recall-list hidden"></div>
+    </section>
+
+    <div class="ad-slot" style="margin-top:2rem;">
+      <span>Advertisement</span>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h5>123com.online</h5>
+          <p style="font-size:0.88rem; color:var(--muted); margin:0;">Free VIN decoder, fuel economy and safety recall checks for US used-car buyers.</p>
+        </div>
+        <div class="footer-col">
+          <h5>Tools</h5>
+          <ul>
+            <li><a href="../index.html">VIN Decoder</a></li>
+            <li><a href="../fuel-economy/index.html">Fuel Economy</a></li>
+            <li><a href="index.html">Recalls</a></li>
+            <li><a href="../guides/index.html">Guides</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Legal</h5>
+          <ul>
+            <li><a href="../about.html">About</a></li>
+            <li><a href="../privacy.html">Privacy Policy</a></li>
+            <li><a href="../terms.html">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span id="year"></span> 123com.online. All rights reserved.</span>
+        <span style="font-size:0.8rem;">Data via public vehicle APIs.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/app.js"></script>
+  <script src="../js/recalls.js"></script>
+  <script>
+    document.getElementById('nav-toggle').addEventListener('click', () => {
+      const links = document.getElementById('nav-links');
+      links.classList.toggle('nav-open');
+    });
+    document.getElementById('year').textContent = new Date().getFullYear();
+    RecallsPage.init();
+
+    // Wire form submit to the same search logic (Enter key in the input)
+    document.getElementById('rc-search-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('rc-search');
+      btn.click();
+    });
+  </script>
+</body>
+</html>

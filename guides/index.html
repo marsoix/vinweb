@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Buying Guides | 123com.online</title>
+  <meta name="description" content="Practical guides for used-car buyers: how to read a VIN, what to check in a safety recall, and how to estimate annual fuel cost.">
+  <link rel="stylesheet" href="../css/main.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="navbar">
+      <a class="brand" href="../index.html">123<span class="dot"></span>com<span class="dot"></span>.online</a>
+      <button class="nav-toggle" aria-label="Open menu" id="nav-toggle">☰</button>
+      <div class="nav-links" id="nav-links">
+        <a href="../index.html">Home — VIN Decoder</a>
+        <a href="../fuel-economy/index.html">Fuel Economy</a>
+        <a href="../recalls/index.html">Recalls</a>
+        <a href="index.html" class="active">Guides</a>
+        <a href="../about.html">About</a>
+        <a href="../privacy.html">Privacy</a>
+        <a href="../terms.html">Terms</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="page container">
+    <div class="page-header">
+      <div>
+        <h2>Buying Guides</h2>
+        <p class="subtitle">Practical advice for US used-car shoppers.</p>
+      </div>
+    </div>
+
+    <div class="guide-grid">
+      <article class="guide-card">
+        <h3>How to Read a 17-Character VIN</h3>
+        <p>A Vehicle Identification Number (VIN) is a 17-character code that uniquely identifies a car. Each position tells you something specific:</p>
+        <ul style="font-size:0.9rem; color:#334155; padding-left:1.2rem; margin:0 0 1rem;">
+          <li><strong>Characters 1–3:</strong> World Manufacturer Identifier (country and maker).</li>
+          <li><strong>Characters 4–8:</strong> Vehicle brand, engine size, and type.</li>
+          <li><strong>Character 9:</strong> Check digit used to validate the VIN.</li>
+          <li><strong>Character 10:</strong> Model year.</li>
+          <li><strong>Character 11:</strong> Assembly plant.</li>
+          <li><strong>Characters 12–17:</strong> Production sequence number.</li>
+        </ul>
+        <p>Tip: VINs never use the letters I, O, or Q (they can be confused with numbers 1 and 0).</p>
+      </article>
+
+      <article class="guide-card">
+        <h3>What to Check in a Safety Recall Before Buying a Used Car</h3>
+        <p>A safety recall means the manufacturer or NHTSA has determined a vehicle has a safety-related defect. Before you buy:</p>
+        <ul style="font-size:0.9rem; color:#334155; padding-left:1.2rem; margin:0 0 1rem;">
+          <li>Enter the VIN on this site to see if any recalls are open.</li>
+          <li>Check the <strong>remedy</strong> — is the fix free at a dealership?</li>
+          <li>Ask the seller for proof the recall repair was completed.</li>
+          <li>If the recall is still open, factor in the time to get it fixed.</li>
+        </ul>
+        <p>Safety recalls are repaired free of charge by the manufacturer, regardless of who owns the car.</p>
+      </article>
+
+      <article class="guide-card">
+        <h3>How to Estimate Annual Fuel Cost</h3>
+        <p>Use the EPA combined MPG figure from the vehicle profile:</p>
+        <ol style="font-size:0.9rem; color:#334155; padding-left:1.2rem; margin:0 0 1rem;">
+          <li>Estimate how many miles you drive per year (the average is about 12,000).</li>
+          <li>Check the current gas price per gallon in your area.</li>
+          <li>Divide miles by combined MPG to get gallons needed per year.</li>
+          <li>Multiply gallons by the gas price for your estimated annual cost.</li>
+        </ol>
+        <p>Example: 12,000 miles ÷ 30 MPG = 400 gallons × $3.50 = <strong>$1,400 per year</strong>.</p>
+      </article>
+    </div>
+
+    <div class="ad-slot" style="margin-top:2rem;">
+      <span>Advertisement</span>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h5>123com.online</h5>
+          <p style="font-size:0.88rem; color:var(--muted); margin:0;">Free VIN decoder, fuel economy and safety recall checks for US used-car buyers.</p>
+        </div>
+        <div class="footer-col">
+          <h5>Tools</h5>
+          <ul>
+            <li><a href="../index.html">VIN Decoder</a></li>
+            <li><a href="../fuel-economy/index.html">Fuel Economy</a></li>
+            <li><a href="../recalls/index.html">Recalls</a></li>
+            <li><a href="index.html">Guides</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Legal</h5>
+          <ul>
+            <li><a href="../about.html">About</a></li>
+            <li><a href="../privacy.html">Privacy Policy</a></li>
+            <li><a href="../terms.html">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span id="year"></span> 123com.online. All rights reserved.</span>
+        <span style="font-size:0.8rem;">Data via public vehicle APIs.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/app.js"></script>
+  <script>
+    document.getElementById('nav-toggle').addEventListener('click', () => {
+      const links = document.getElementById('nav-links');
+      links.classList.toggle('nav-open');
+    });
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
